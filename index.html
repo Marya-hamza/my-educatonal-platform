@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصتي التعليمية</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;margin:0;color:#222}
+header{background:#2563eb;color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:32px}
+header p{margin:10px 0 0}
+.search{padding:20px;text-align:center}
+.search input{width:90%;max-width:500px;padding:14px;border:1px solid #ccc;border-radius:25px;font-size:16px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:20px;max-width:900px;margin:auto}
+.card{background:white;padding:25px 10px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #ddd;cursor:pointer;font-size:20px;font-weight:bold}
+.card span{display:block;font-size:40px;margin-bottom:10px}
+.card:hover{background:#dbeafe}
+#lesson{background:white;max-width:800px;margin:10px auto 30px;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd;display:none;line-height:1.9}
+button{background:#2563eb;color:white;border:0;padding:12px 25px;border-radius:25px;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 منصتي التعليمية</h1>
+<p>مرحباً بكم في منصتي التعليمية، تعلم بطريقة سهلة وبسيطة</p>
+</header>
+
+<div class="search">
+<input type="text" id="search" placeholder="ابحث عن مادة...">
+</div>
+
+<div class="subjects">
+<div class="card" onclick="showLesson('الرياضيات','درس الرياضيات: سنتعلم الجمع والطرح والضرب والقسمة بطريقة سهلة مع أمثلة وتمارين.')"><span>➗</span>الرياضيات</div>
+<div class="card" onclick="showLesson('اللغة العربية','درس اللغة العربية: سنتعلم القراءة والكتابة والقواعد والإملاء.')"><span>📖</span>اللغة العربية</div>
+<div class="card" onclick="showLesson('اللغة الإنجليزية','درس اللغة الإنجليزية: سنتعلم الكلمات والقواعد والمحادثة.')"><span>🔤</span>اللغة الإنجليزية</div>
+<div class="card" onclick="showLesson('العلوم','درس العلوم: سنتعلم عن الإنسان والنبات والحيوان والطبيعة.')"><span>🔬</span>العلوم</div>
+<div class="card" onclick="showLesson('الحاسوب','درس الحاسوب: سنتعلم أساسيات الحاسوب والبرمجة وتصميم المواقع.')"><span>💻</span>الحاسوب</div>
+<div class="card" onclick="showLesson('الدراسات الاجتماعية','درس الدراسات الاجتماعية: سنتعلم عن الوطن والتاريخ والجغرافيا.')"><span>🌍</span>الدراسات الاجتماعية</div>
+</div>
+
+<div id="lesson">
+<h2 id="lessonTitle"></h2>
+<p id="lessonText"></p>
+<button onclick="alert('أحسنت، أكملت الدرس بنجاح')">أنهيت الدرس ✓</button>
+</div>
+
+<footer>منصتي التعليمية © 2026</footer>
+
+<script>
+function showLesson(title,text){
+document.getElementById('lesson').style.display='block';
+document.getElementById('lessonTitle').innerText=title;
+document.getElementById('lessonText').innerText=text;
+document.getElementById('lesson').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('search').addEventListener('input',function(){
+let value=this.value;
+document.querySelectorAll('.card').forEach(function(card){
+card.style.display=card.innerText.includes(value)?'block':'none';
+});
+});
+</script>
+
+</body>
+</html>
